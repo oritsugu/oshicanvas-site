@@ -111,7 +111,7 @@ def layout(lang, kind):
     <a class="oritsugu-lockup" href="https://oritsugu.com/" aria-label="{copy['oritsugu_site']}"><img src="{oritsugu_logo}" width="2168" height="512" loading="lazy" alt="ORITSUGU"></a>
     <div><p class="oritsugu-tagline">{copy['oritsugu_tagline']}</p><p>{copy['oritsugu_product']}</p><a class="oritsugu-site-link" href="https://oritsugu.com/">{copy['oritsugu_site']} →</a></div>
   </div>
-  <p class="copyright">© 2026 OshiCanvas</p>
+  <p class="copyright">© 2026 ORITSUGU. All rights reserved.</p>
 </div></footer>
 <div class="to-top-track"><a class="to-top" href="#top" aria-label="{copy['top']}"><span class="to-top-arrow" aria-hidden="true"></span>TOP</a></div>'''
     return {'header': header, 'footer': footer}
