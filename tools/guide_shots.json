@@ -1,0 +1,55 @@
+{
+  "_comment": "Operation screenshots per guide section. 'image' is a site-relative path without extension; {lang} becomes ja or en, and both .png and .webp must exist. Entries whose files are missing for a language are skipped, so no empty frame is published. 'step' (optional) ties the shot to the numbered step in that section.",
+  "start": [
+    {
+      "image": "assets/screens/{lang}/01_home",
+      "alt": {
+        "ja": "推しキャンバスのホーム画面。記録帳・写真・予定を推しごとにまとめて表示",
+        "en": "The OshiCanvas Home screen, gathering notebooks, photos and plans for each oshi"
+      },
+      "caption": {
+        "ja": "ホーム画面（紹介画像）",
+        "en": "Home (promotional image)"
+      }
+    }
+  ],
+  "plans": [
+    {
+      "image": "assets/screens/{lang}/06_calendar",
+      "alt": {
+        "ja": "複数の推しの予定をまとめた、Build 20のカレンダー実画面を使った紹介画像",
+        "en": "A promotional image using the Build 20 calendar screen with plans across favorites"
+      },
+      "caption": {
+        "ja": "複数の推しの予定をひとつのカレンダーに（紹介画像）",
+        "en": "Plans across favorites in one calendar (promotional image)"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "image": "assets/screens/{lang}/03_ocr",
+      "alt": {
+        "ja": "画像から文字を読み取り、記録項目の候補として表示する画面",
+        "en": "Text read from an image offered as suggestions for record fields"
+      },
+      "caption": {
+        "ja": "画像からの入力（紹介画像）",
+        "en": "Image input (promotional image)"
+      }
+    }
+  ],
+  "multi": [
+    {
+      "image": "assets/screens/{lang}/07_canvas",
+      "alt": {
+        "ja": "推しごとに背景とテーマカラーが変わるCanvas画面",
+        "en": "A Canvas whose background and theme color change for each oshi"
+      },
+      "caption": {
+        "ja": "推しごとのCanvas（紹介画像）",
+        "en": "A Canvas for each oshi (promotional image)"
+      }
+    }
+  ]
+}
