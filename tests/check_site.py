@@ -149,11 +149,13 @@ class SiteTests(unittest.TestCase):
             'ja': ['かんたんスタート', '予定・記念日を追加', '記録帳に記録する', '既存の記録を関連付ける', '新しい記録を作って関連付ける',
                    '画像から入力する', 'この内容で1件登録する', '予定にする（通知・ウィジェット）', '通知を設定', '通知を解除',
                    '推し名・予定名を表示', '推しを切り替える', 'この推しだけ表示', 'Appleカレンダーに追加',
-                   'アプリの内容をAppleの予定に反映', 'バックアップを作成', 'バックアップから復元', '購入を復元'],
+                   'アプリの内容をAppleの予定に反映', 'バックアップを作成', 'バックアップから復元', '購入を復元',
+                   '終わった予定を記録しませんか', '記録する', '今はしない', 'この記録を複製'],
             'en': ['Quick Start', 'Add a plan or anniversary', 'Record in a notebook', 'Link existing records', 'Create a new linked record',
                    'Fill from image', 'Register one record with this content', 'Make it a plan (reminders, widget)', 'Set a reminder',
                    'Turn off reminder', 'Show favorite and event names', 'Switch favorite', 'Show only this oshi', 'Add to Apple Calendar',
-                   'Apply app details to the Apple event', 'Create backup', 'Restore from backup', 'Restore purchases'],
+                   'Apply app details to the Apple event', 'Create backup', 'Restore from backup', 'Restore purchases',
+                   'Record an event that just ended?', 'Record', 'Not now', 'Duplicate this record'],
         }
         for lang, prefix in [('ja', ''), ('en', 'en/')]:
             content = (ROOT / prefix / 'guide/index.html').read_text('utf-8')
@@ -172,6 +174,33 @@ class SiteTests(unittest.TestCase):
                     self.assertTrue((ROOT / prefix / 'guide' / a['src']).resolve().is_file())
             for claim in ['自動で同期します', '確実に届', 'syncs automatically', 'always arrive']:
                 self.assertNotIn(claim, content)
+
+    def test_v12_release_content_and_pending_date(self):
+        import re
+        tokens = {'__V12_RELEASE_DATE_ISO__', '__V12_RELEASE_DATE_JA__', '__V12_RELEASE_DATE_EN__'}
+        for prefix, lang in [('', 'ja'), ('en/', 'en')]:
+            home = (ROOT / prefix / 'index.html').read_text('utf-8')
+            support = (ROOT / prefix / 'support/index.html').read_text('utf-8')
+            guide = (ROOT / prefix / 'guide/index.html').read_text('utf-8')
+            self.assertNotIn('UNDER CONSIDERATION · V1.2', home)
+            self.assertIn('今後の開発予定' if lang == 'ja' else 'COMING NEXT', home)
+            self.assertIn('共有メニューからの保存を含め、現在のアプリ（v1.2）では提供していません' if lang == 'ja'
+                          else 'including saving from the share menu, is available in the current app (v1.2)', home)
+            self.assertIn('V1.2.0 NOW AVAILABLE', home)
+            self.assertIn('id="v12"', support)
+            self.assertIn('datetime="2026-12-17"', home)
+            self.assertNotIn('12月29日', home)
+            self.assertNotIn('December 29', home)
+            self.assertIn('id="ended"', guide)
+            for text in (home, support, guide):
+                # v1.2.0 was released on 2026-12-17: no date placeholder may remain.
+                self.assertEqual(re.findall(r'__V12_[A-Z_]+__', text), [])
+                # Only the confirmed direction (1.1 -> 1.2) of backup compatibility is published.
+                for claim in ['v1.2で作ったバックアップ', 'made in 1.2', 'v1.2で作成したバックアップ']:
+                    self.assertNotIn(claim, text)
+        privacy_dates = [(ROOT / p / 'privacy/index.html').read_text('utf-8') for p in ('', 'en/')]
+        for text in privacy_dates:
+            self.assertNotIn('__V12_', text)
 
     def test_navigation_contents_back_to_top_and_screenshots(self):
         import json
